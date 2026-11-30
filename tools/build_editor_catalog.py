@@ -21,7 +21,7 @@ FIELDS = {
     'avatarexdata': ('avatarIDList', 'commonSubSkillList'),
     'dressdata': ('dressID', 'dressType', 'avatarIDList', 'name'),
     'weapondata': ('ID', 'maxLv', 'expType', 'baseType', 'cost', 'evoID', 'evoMaterial', 'displayTitle'),
-    'stigmatadata': ('ID', 'maxLv', 'expType', 'baseType', 'cost', 'evoID', 'evoMaterial', 'displayTitle', 'setID'),
+    'stigmatadata': ('ID', 'maxLv', 'expType', 'baseType', 'cost', 'evoID', 'evoMaterial', 'displayTitle', 'setID', 'canRefine'),
     'materialdata': ('ID', 'quantityLimit', 'ItemType', 'displayTitle', 'characterExpProvide', 'gearExpProvideBase'),
     'equipmentleveldata': ('level', 'Type1'),
     'avatarleveldata': ('level', 'cost'),
@@ -74,6 +74,7 @@ def generate(runtime, native):
                                         for row in sakura['stories']]}
         for key in ('cycle', 'second_cycle', 'third_cycle', 'fourth_cycle'):
             result['sakura'][key] = selected(sakura[key], ('level',))
+        result['story_mission_graph'] = source['story_mission_graph']
         result['abyss_floors'] = source['abyss_floors']
         result['material_presets'] = presets.build(tables, gacha.CHANNELS)
         referenced = {value for rows in result.values() if isinstance(rows, list)

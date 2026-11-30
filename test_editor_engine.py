@@ -49,6 +49,17 @@ class InventoryEditorTest(unittest.TestCase):
             editor.apply(changed, self.tables, {'type': 'equipment_delete', 'unique_id': 1})
         changed = editor.apply(changed, self.tables, {'type': 'equipment_delete', 'unique_id': 1, 'replacement_uid': 3})
         self.assertEqual(changed['avatar_list'][0]['weapon_unique_id'], 3)
+        self.tables['stigmatadata'][0]['canRefine'] = 1
+        added = editor.apply(self.account, self.tables, {'op': 'equipment_add', 'kind': 'stigmata', 'id': 601})
+        self.assertIs(added['stigmata_list'][-1]['is_affix_identify'], False)
+        with self.assertRaisesRegex(ValueError, '请先在游戏中鉴定'):
+            editor.apply(added, self.tables, {'op': 'equipment_equip', 'avatar_id': 101, 'slot': 2, 'unique_id': added['stigmata_list'][-1]['unique_id']})
+        identified = editor.apply(self.account, self.tables, {'op': 'equipment_add', 'kind': 'stigmata', 'id': 601, 'identified': True})
+        self.assertIs(identified['stigmata_list'][-1]['is_affix_identify'], True)
+        self.assertEqual(identified['stigmata_list'][-1]['slot_num'], 0)
+        self.tables['stigmatadata'][0]['canRefine'] = 0
+        fixed = editor.apply(self.account, self.tables, {'op': 'equipment_add', 'kind': 'stigmata', 'id': 601})
+        self.assertIs(fixed['stigmata_list'][-1]['is_affix_identify'], True)
 
     def test_costume_ownership_and_fallback(self):
         account = editor.apply(self.account, self.tables, {'type': 'costume_all', 'owned': True})
@@ -253,7 +264,49 @@ class LegacyAvatarIntegrationTest(unittest.TestCase):
         self.assertEqual(len(set(stigmata)),len(stigmata))
         self.assertTrue(all(1<=uid<=19999 for uid in weapons))
         self.assertTrue(all(20001<=uid<=39999 for uid in stigmata))
+        self.assertTrue(all(row.get('is_affix_identify') is True and row.get('slot_num', 0) == 0 for row in result['stigmata_list']))
         self.assertEqual(result['stage_runtime']['settlements'],[])
+
+
+import copy
+import unittest
+
+
+class DifficultyMissionSyncTest(unittest.TestCase):
+    def test_graph_order_idempotence_receipts_and_missing_stage(self):
+        from editor_core import progress
+        stages = {10101: {'maxProgress': 1}, 10102: {'maxProgress': 1}, 20101: {'maxProgress': 1}}
+        graph = [dict(mission_id=10001, stage_id=10101, predecessor=0, min_level=1),
+                 dict(mission_id=10002, stage_id=10102, predecessor=10001, min_level=1),
+                 dict(mission_id=11001, stage_id=20101, predecessor=10002, min_level=1)]
+        saved = {i: {'id': i, 'is_done': True, 'progress': 1} for i in stages}
+        receipt = {'mission_id': 10001, 'preserve': ['original']}
+        account = {'main': {'level': 80}, 'mission_runtime': {'schema': 1,
+                   'source_policy': 'deployed24_scoped_story_manual_claim',
+                   'claimed_ids': [10001], 'receipts': [receipt]},
+                   'stage_editor_stars': {'10101': [0], '20101': [0]},
+                   'material_list': [{'id': 1, 'num': 10}],
+                   'stage_runtime': {'schema': 1, 'active': None, 'settlements': []}}
+        original = copy.deepcopy(account)
+        catalog = {'story_mission_graph': graph}
+        progress._sync_completed_story_missions(account, saved, stages, catalog)
+        self.assertEqual(account['mission_runtime']['claimed_ids'], [10001])
+        progress._sync_completed_story_missions(account, saved, stages, catalog, [10102])
+        self.assertEqual(account['mission_runtime']['claimed_ids'], [10001, 10002, 11001])
+        self.assertEqual(account['mission_runtime']['receipts'], original['mission_runtime']['receipts'])
+        self.assertEqual(account['material_list'], original['material_list'])
+        self.assertEqual(account['stage_runtime'], original['stage_runtime'])
+        after = copy.deepcopy(account)
+        progress._sync_completed_story_missions(account, saved, stages, catalog, [10102])
+        self.assertEqual(account, after)
+
+    def test_graph_without_supported_prerequisite_does_not_invent_it(self):
+        from editor_core import progress
+        account = {'main': {'level': 80}, 'stage_editor_stars': {'20101': [0]}}
+        catalog = {'story_mission_graph': [dict(mission_id=11001, stage_id=20101, predecessor=10036, min_level=1)]}
+        progress._sync_completed_story_missions(account, {20101: {'is_done': True, 'progress': 1}},
+                                                {20101: {'maxProgress': 1}}, catalog)
+        self.assertNotIn('mission_runtime', account)
 
 
 if __name__ == '__main__':

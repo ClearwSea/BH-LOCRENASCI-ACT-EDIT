@@ -14,7 +14,7 @@
     "stamina": 80,
     "skill_point": 0,
     "skill_point_limit": 20,
-    "equipment_size_limit": 100,
+    "equipment_size_limit": 500,
     "assistant_avatar_id": 101,
     "friends_point": 0
   },

@@ -370,8 +370,9 @@ class AdvancedEditor(ttk.Frame):
         selected = self._selected(self.equipment_tree)
         if not selected: self.equipment_info.set(''); return
         kind,item = self._equipment_item(int(selected)); meta = self._equipment_meta(kind,item) if item else {}
-        self.equipment_info.set('等级上限：%s    进化 ID：%s    进化材料：%s' %
-                                (meta.get('maxLv','—'),meta.get('evoID','—'),meta.get('evoMaterial','—')))
+        status = '    词缀：未鉴定' if kind == 'stigmata' and item.get('is_affix_identify', True) is False else ''
+        self.equipment_info.set('等级上限：%s    进化 ID：%s    进化材料：%s%s' %
+                                (meta.get('maxLv','—'),meta.get('evoID','—'),meta.get('evoMaterial','—'),status))
 
     def _equipment_add(self):
         choices=[]

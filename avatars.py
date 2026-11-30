@@ -140,8 +140,11 @@ def _add_recommended(account, catalog, avatar_id, preset):
             avatar = next(row for row in account['avatar_list'] if row['avatar_id'] == avatar_id)
     for slot, item in enumerate([preset['weapon']] + preset['stigmata'], start=1):
         kind = 'weapon' if slot == 1 else 'stigmata'
-        account = editor_engine.apply(account, catalog, {'op': 'equipment_add', 'kind': kind,
-            'id': item['id'], 'level': item['level'], 'exp': 0, 'is_protected': True})
+        operation = {'op': 'equipment_add', 'kind': kind,
+                     'id': item['id'], 'level': item['level'], 'exp': 0, 'is_protected': True}
+        if kind == 'stigmata':
+            operation['identified'] = True
+        account = editor_engine.apply(account, catalog, operation)
         uid = account[kind + '_list'][-1]['unique_id']
         account = editor_engine.apply(account, catalog, {'op': 'equipment_equip',
             'avatar_id': avatar_id, 'slot': slot, 'unique_id': uid})

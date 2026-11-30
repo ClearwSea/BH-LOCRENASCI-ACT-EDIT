@@ -24,7 +24,7 @@ from avatars import (
     STAR_LABELS, apply_avatar_edits, current_avatar_states,
 )
 
-EDITOR_VERSION = 'v0.8.4'
+EDITOR_VERSION = 'v0.8.5'
 
 
 def expected_equipment_size_limit(level):
@@ -793,7 +793,16 @@ if __name__ == '__main__':
     import sys
     if len(sys.argv) == 3 and sys.argv[1] == '--self-test':
         packaged_self_test(sys.argv[2])
-    else:
+    elif '--tk' in sys.argv[1:]:
         root = tk.Tk()
         Editor(root)
         root.mainloop()
+    else:
+        try:
+            import webview_ui
+            initial = next((arg for arg in sys.argv[1:] if not arg.startswith('-')), None)
+            webview_ui.launch(initial_path=initial)
+        except Exception:
+            root = tk.Tk()
+            Editor(root)
+            root.mainloop()
