@@ -12,7 +12,7 @@ This guide does not pin project release versions. Select from current official r
 
 | Repository | Guide |
 | --- | --- |
-| BH2017-LOCRENASCI | [Android building and playing](https://github.com/ClearwSea/BH2017-LOCRENASCI/blob/main/docs/agent-guide.en.md) |
+| BH2017-LOCRENASCI | [Android building and playing](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/blob/main/docs/agent-guide.en.md) |
 | BH-LOCRENASCI-ACT-EDIT | [Save creation, editing, and restoration](agent-guide.en.md) |
 | BH-NX-Ferculum | [NS building, integration, and validation](https://github.com/ClearwSea/BH-NX-Ferculum/blob/main/docs/agent-guide.en.md) |
 
@@ -108,7 +108,7 @@ The tool detects external changes to the original file, backs up existing saves 
 
 ### Android
 
-Prefer the game's startup-screen “导出当前存档” (Export current save) and “选择存档/重选存档” (Select/reselect save) functions. Export and retain current progress before editing. V0.2.0 imports the selected save when starting the game and does not automatically back up the previous current save. See the [Android game guide](https://github.com/ClearwSea/BH2017-LOCRENASCI/blob/main/docs/agent-guide.en.md).
+Prefer the game's startup-screen “导出当前存档” (Export current save) and “选择存档/重选存档” (Select/reselect save) functions. Export and retain current progress before editing. V0.2.0 imports the selected save when starting the game and does not automatically back up the previous current save. See the [Android game guide](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/blob/main/docs/agent-guide.en.md).
 
 For older standalone servers or other branches, establish the actual save location using the [Android instructions](使用方式-Android.md). App-private directories are normally inaccessible through ordinary USB file transfer; do not tell beginners to browse `/data/user/0/`. A server running on the computer uses its own save, not a file copied to the phone. Use ADB or similar tools only with the relevant access and authorization.
 

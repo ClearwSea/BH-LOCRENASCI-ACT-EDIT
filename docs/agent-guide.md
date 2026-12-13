@@ -12,7 +12,7 @@
 
 | 仓库 | 对应指南 |
 | --- | --- |
-| BH2017-LOCRENASCI | [Android 构建与游玩](https://github.com/ClearwSea/BH2017-LOCRENASCI/blob/main/docs/agent-guide.md) |
+| BH2017-LOCRENASCI | [Android 构建与游玩](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/blob/main/docs/agent-guide.md) |
 | BH-LOCRENASCI-ACT-EDIT | [存档生成、编辑与导回](agent-guide.md) |
 | BH-NX-Ferculum | [NS 构建、接入与验证](https://github.com/ClearwSea/BH-NX-Ferculum/blob/main/docs/agent-guide.md) |
 
@@ -108,7 +108,7 @@ python save_editor.py
 
 ### Android
 
-优先使用该游戏构建启动页提供的“导出当前存档”与“选择存档/重选存档”。先导出并保留当前进度，再在电脑修改；V0.2.0 点击开始游戏时直接导入所选存档，不自动备份原当前档。具体流程见 [Android 游戏指南](https://github.com/ClearwSea/BH2017-LOCRENASCI/blob/main/docs/agent-guide.md)。
+优先使用该游戏构建启动页提供的“导出当前存档”与“选择存档/重选存档”。先导出并保留当前进度，再在电脑修改；V0.2.0 点击开始游戏时直接导入所选存档，不自动备份原当前档。具体流程见 [Android 游戏指南](https://github.com/ClearwSea/BH2017-LOCRENASCI-B19/blob/main/docs/agent-guide.md)。
 
 旧版独立服务端或其他分支先按 [Android 使用方式](使用方式-Android.md)确认实际存档路径。应用私有目录通常无法通过普通 USB 文件传输访问，不要求新手直接进入 `/data/user/0/`。电脑运行的服务端应替换其实际使用的存档，不要误放到手机。仅在具备对应权限和授权时使用 ADB 等工具。
 
